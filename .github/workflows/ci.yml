@@ -13,7 +13,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        ruby: ['3.2', '3.3', '3.4', '4.0', jruby-10.0, jruby-head, ruby-head]
+        ruby: ['3.2', '3.3', '3.4', '4.0', '4.1', jruby-10.0, jruby-head, ruby-head]
         mongoid: ['7', '8', '9']
         include:
           # The newest MongoDB server each Mongoid version supports
