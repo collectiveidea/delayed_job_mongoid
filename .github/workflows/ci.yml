@@ -6,6 +6,7 @@ on:
   pull_request:
     branches: [ master ]
 
+# The development versions of Ruby run nightly instead (see nightly.yml).
 jobs:
   test:
     name: Test (Ruby ${{ matrix.ruby }}, Mongoid ${{ matrix.mongoid }})
@@ -13,7 +14,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        ruby: ['3.2', '3.3', '3.4', '4.0', '4.1', jruby-10.0, jruby-head, ruby-head]
+        ruby: ['3.2', '3.3', '3.4', '4.0', '4.1', jruby-10.0]
         mongoid: ['7', '8', '9']
         include:
           # The newest MongoDB server each Mongoid version supports
@@ -23,8 +24,6 @@ jobs:
             mongodb: '7.0'
           - mongoid: '9'
             mongodb: '8.0'
-
-    continue-on-error: ${{ endsWith(matrix.ruby, 'head') }}
 
     services:
       mongodb:
